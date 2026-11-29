@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>White Chocolate Splash — Static 3D Studio &amp; .GLB / .USDZ Exporter</title>
+  <title>Dark Chocolate Fudge Stack — Static 3D Studio &amp; .GLB / .USDZ Exporter</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,7 +36,7 @@
       height: 100%;
       overflow: hidden;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #d9cfc2;
+      background-color: #ffffff;
       color: #f6efe6;
       user-select: none;
     }
@@ -50,11 +50,11 @@
     }
 
     .glass-panel {
-      background: rgba(24, 18, 13, 0.85);
+      background: rgba(20, 13, 10, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(212, 175, 55, 0.28);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     .seg-btn {
@@ -107,25 +107,25 @@
 </head>
 <body>
   <!-- Full-Screen Three.js Viewport -->
-  <div id="viewport" aria-label="Interactive 3D White Chocolate Splash Sculpture"></div>
+  <div id="viewport" aria-label="Interactive 3D Dark Chocolate Fudge Stack"></div>
 
   <!-- Top-Left Title & Static GLB Telemetry Badge -->
   <header class="fixed top-4 left-4 z-20 pointer-events-none flex items-center gap-3 max-w-[calc(100vw-2rem)]">
     <div class="glass-panel rounded-2xl px-4 py-2.5 pointer-events-auto flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F5E4C3] to-[#C9A875] flex items-center justify-center shadow-lg border border-[#D4AF37]/50 shrink-0">
-        <span style="font-family: 'Cinzel', Georgia, serif;" class="text-[#3B2612] text-xs font-bold leading-none">WC</span>
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#522414] to-[#1E0B05] flex items-center justify-center shadow-lg border border-[#D4AF37]/45 shrink-0">
+        <span style="font-family: 'Cinzel', Georgia, serif;" class="text-[#E8C96D] text-xs font-bold leading-none">DF</span>
       </div>
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-semibold tracking-tight text-amber-50 leading-tight truncate">
-            White Chocolate Splash
+            Dark Fudge Ganache Stack
           </h1>
           <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30 shrink-0">
             Static .GLB
           </span>
         </div>
         <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-amber-100/70 leading-tight mt-0.5">
-          <span id="dimsDisplay" class="font-medium text-[#E5C158]">21cm H &bull; Creamy White Bar &amp; Splash</span>
+          <span id="dimsDisplay" class="font-medium text-[#E5C158]">11cm H &bull; 3-Tier Fudge &amp; Glossy Drip</span>
           <span class="opacity-40">&bull;</span>
           <span id="triCountDisplay">Tris: —</span>
         </div>
@@ -157,20 +157,20 @@
       <!-- Scrollable Controls Body -->
       <div id="panelBody" class="px-4 pb-4 pt-2 space-y-3.5 max-h-[calc(100vh-9.5rem)] overflow-y-auto panel-scroll border-t border-amber-200/15">
 
-        <!-- 1. White Chocolate Tone -->
+        <!-- 1. Cocoa & Ganache Roast -->
         <div>
           <label class="block text-[11px] font-medium uppercase tracking-wider text-amber-200/75 mb-1.5">
-            White Chocolate Tone
+            Fudge &amp; Ganache Roast
           </label>
           <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/35 border border-amber-200/10">
-            <button type="button" data-tone="photo" class="tone-btn seg-btn active rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
-              Photo<br/>Cream
+            <button type="button" data-roast="photo" class="roast-btn seg-btn active rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Photo<br/>Match
             </button>
-            <button type="button" data-tone="ivory" class="tone-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
-              Pure<br/>Ivory
+            <button type="button" data-roast="intense" class="roast-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              70%<br/>Intense
             </button>
-            <button type="button" data-tone="blonde" class="tone-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
-              Caramel<br/>Blonde
+            <button type="button" data-roast="milk" class="roast-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Warm<br/>Milk
             </button>
           </div>
         </div>
@@ -179,11 +179,11 @@
         <div class="space-y-2.5 pt-0.5">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-xs font-medium text-amber-50 block">Splash Jets &amp; Drops</span>
-              <span class="text-[10px] text-amber-100/50">Tall left jet, tendrils &amp; droplets</span>
+              <span class="text-xs font-medium text-amber-50 block">Melted Ganache Drip</span>
+              <span class="text-[10px] text-amber-100/50">Top glaze, cascades &amp; puddles</span>
             </div>
             <button
-              id="splashToggle"
+              id="dripToggle"
               type="button"
               role="switch"
               aria-checked="true"
@@ -195,7 +195,7 @@
 
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-xs font-medium text-amber-50 block">Studio Tabletop</span>
+              <span class="text-xs font-medium text-amber-50 block">Studio Floor Shadow</span>
               <span class="text-[10px] text-amber-100/50">Preview at Y=0 (not exported)</span>
             </div>
             <button
@@ -216,14 +216,14 @@
             Lighting Mood
           </label>
           <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/35 border border-amber-200/10">
-            <button type="button" data-light="photo" class="light-btn seg-btn active rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
-              Warm<br/>Editorial
+            <button type="button" data-light="white" class="light-btn seg-btn active rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Pure<br/>White
             </button>
             <button type="button" data-light="boutique" class="light-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
               Dark<br/>Luxury
             </button>
-            <button type="button" data-light="catalog" class="light-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
-              Bright<br/>Catalog
+            <button type="button" data-light="warm" class="light-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Warm<br/>Studio
             </button>
           </div>
         </div>
@@ -235,10 +235,10 @@
           </label>
           <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/35 border border-amber-200/10">
             <button type="button" data-scale="1.0" class="scale-btn seg-btn active rounded-lg py-1.5 px-2 text-[11px] font-medium text-amber-100/75">
-              1.0&times; Real (21cm)
+              1.0&times; Real (11cm)
             </button>
-            <button type="button" data-scale="1.5" class="scale-btn seg-btn rounded-lg py-1.5 px-2 text-[11px] font-medium text-amber-100/75">
-              1.5&times; Showcase
+            <button type="button" data-scale="1.8" class="scale-btn seg-btn rounded-lg py-1.5 px-2 text-[11px] font-medium text-amber-100/75">
+              1.8&times; Showcase
             </button>
           </div>
         </div>
@@ -268,7 +268,7 @@
           </button>
 
           <div class="rounded-xl bg-black/35 border border-amber-200/10 px-3 py-1.5 flex items-center justify-between text-[11px] text-amber-100/60">
-            <span id="exportFileLabel">white-chocolate-splash.glb</span>
+            <span id="exportFileLabel">dark-fudge-ganache-stack.glb</span>
             <span id="exportStatusDisplay" class="text-amber-100 font-medium">Ready</span>
           </div>
         </div>
@@ -285,14 +285,14 @@
       <button type="button" data-cam="photo" class="cam-pill active rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
         Photo Angle
       </button>
-      <button type="button" data-cam="bar" class="cam-pill rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
-        Bar Close-Up
+      <button type="button" data-cam="top" class="cam-pill rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
+        Glossy Top
       </button>
-      <button type="button" data-cam="splash" class="cam-pill rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
-        Splash Jet
+      <button type="button" data-cam="drip" class="cam-pill rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
+        Drip Close-Up
       </button>
-      <button type="button" data-cam="side" class="cam-pill rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
-        Side Profile
+      <button type="button" data-cam="back" class="cam-pill rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
+        Back Angle
       </button>
     </div>
   </nav>
@@ -315,11 +315,11 @@
     // 1. STATE & DOM REFERENCES (STATIC MODEL — NO ROTATION)
     // =========================================================================
     const state = {
-      tone: 'photo',         // 'photo' | 'ivory' | 'blonde'
-      lighting: 'photo',     // 'photo' | 'boutique' | 'catalog'
-      showSplash: true,
+      roast: 'photo',        // 'photo' | 'intense' | 'milk'
+      lighting: 'white',     // 'white' | 'boutique' | 'warm'
+      showDrip: true,
       showPad: true,
-      scale: 1.0,            // 1.0 | 1.5
+      scale: 1.0,            // 1.0 | 1.8
       panelOpen: window.innerWidth >= 640,
     };
 
@@ -359,69 +359,109 @@
       };
     }
 
-    /** Subtle creamy white chocolate bar texture with fine golden vanilla flecks */
-    function createWhiteChocoBarTexture(baseHex = '#F6E5C5', seed = 202) {
-      const size = 512;
-      const rand = mulberry32(seed);
-      const c = document.createElement('canvas'); c.width = size; c.height = size;
-      const ctx = c.getContext('2d');
+    function heightCanvasToNormalCanvas(heightCanvas, strength = 2.4) {
+      const w = heightCanvas.width;
+      const h = heightCanvas.height;
+      const src = heightCanvas.getContext('2d').getImageData(0, 0, w, h).data;
+      const out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      const dstCtx = out.getContext('2d');
+      const dstImg = dstCtx.createImageData(w, h);
+      const dst = dstImg.data;
+      const sample = (x, y) => src[((((y % h) + h) % h) * w + (((x % w) + w) % w)) * 4] / 255.0;
 
-      ctx.fillStyle = baseHex;
-      ctx.fillRect(0, 0, size, size);
-
-      // Soft warm cream depth variation
-      for (let i = 0; i < 350; i++) {
-        ctx.fillStyle = rand() > 0.5 ? 'rgba(255, 252, 244, 0.08)' : 'rgba(205, 170, 115, 0.05)';
-        ctx.beginPath();
-        ctx.arc(rand() * size, rand() * size, 8 + rand() * 24, 0, Math.PI * 2);
-        ctx.fill();
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const tl = sample(x - 1, y - 1), t = sample(x, y - 1), tr = sample(x + 1, y - 1);
+          const l  = sample(x - 1, y),                           r  = sample(x + 1, y);
+          const bl = sample(x - 1, y + 1), b = sample(x, y + 1), br = sample(x + 1, y + 1);
+          const dx = (tr + 2 * r + br) - (tl + 2 * l + bl);
+          const dy = (bl + 2 * b + br) - (tl + 2 * t + tr);
+          let nx = -dx * strength, ny = -dy * strength, nz = 1.0;
+          const inv = 1.0 / Math.sqrt(nx * nx + ny * ny + nz * nz);
+          const idx = (y * w + x) * 4;
+          dst[idx]     = Math.round((nx * inv * 0.5 + 0.5) * 255);
+          dst[idx + 1] = Math.round((ny * inv * 0.5 + 0.5) * 255);
+          dst[idx + 2] = Math.round((nz * inv * 0.5 + 0.5) * 255);
+          dst[idx + 3] = 255;
+        }
       }
+      dstCtx.putImageData(dstImg, 0, 0);
+      return out;
+    }
 
-      // Tiny golden-tan vanilla/crisp flecks matching milk_2.jpg
-      for (let i = 0; i < 65; i++) {
-        ctx.fillStyle = `rgba(218, 166, 86, ${(0.45 + rand() * 0.45).toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(rand() * size, rand() * size, 1.2 + rand() * 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
+    function makeTex(canvas, isColor = true, rx = 1, ry = 1) {
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(rx, ry);
+      tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       tex.anisotropy = 8;
+      tex.needsUpdate = true;
       return tex;
     }
 
-    /** Preview-only warm beige stone tabletop texture */
-    function createTabletopTexture() {
+    /**
+     * Realistic hand-cut rustic dark chocolate fudge PBR texture set:
+     * Deep matte cocoa base + crumbly fractured pits + dry cocoa-dust highlights.
+     */
+    function createRusticFudgeTextureSet(baseHex, crumbHex, seed = 101) {
       const size = 512;
-      const rand = mulberry32(818);
-      const c = document.createElement('canvas'); c.width = size; c.height = size;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#E2D8CC';
-      ctx.fillRect(0, 0, size, size);
+      const rand = mulberry32(seed);
+      const aC = document.createElement('canvas'); aC.width = size; aC.height = size;
+      const aCtx = aC.getContext('2d');
+      const hC = document.createElement('canvas'); hC.width = size; hC.height = size;
+      const hCtx = hC.getContext('2d');
 
-      for (let i = 0; i < 1600; i++) {
-        const v = 205 + Math.floor(rand() * 30);
-        ctx.fillStyle = `rgba(${v}, ${v - 8}, ${v - 18}, 0.25)`;
-        ctx.fillRect(rand() * size, rand() * size, 6 + rand() * 18, 4 + rand() * 12);
+      aCtx.fillStyle = baseHex;
+      aCtx.fillRect(0, 0, size, size);
+      hCtx.fillStyle = '#808080';
+      hCtx.fillRect(0, 0, size, size);
+
+      // Coarse fudge grain & fractured crevices
+      for (let i = 0; i < 2200; i++) {
+        const x = rand() * size, y = rand() * size;
+        const r = 1.2 + rand() * 7.5;
+        const isLight = rand() > 0.45;
+        aCtx.fillStyle = isLight ? crumbHex : 'rgba(18, 6, 3, 0.22)';
+        aCtx.globalAlpha = 0.14 + rand() * 0.22;
+        aCtx.beginPath();
+        aCtx.arc(x, y, r, 0, Math.PI * 2);
+        aCtx.fill();
+
+        const v = isLight ? 150 + Math.floor(rand() * 65) : 45 + Math.floor(rand() * 55);
+        hCtx.fillStyle = `rgb(${v},${v},${v})`;
+        hCtx.globalAlpha = 0.45;
+        hCtx.beginPath();
+        hCtx.arc(x, y, r * 0.85, 0, Math.PI * 2);
+        hCtx.fill();
       }
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 8;
-      return tex;
+      aCtx.globalAlpha = 1.0;
+      hCtx.globalAlpha = 1.0;
+
+      // Subtle dry cocoa micro-specks on fractured faces
+      for (let i = 0; i < 900; i++) {
+        aCtx.fillStyle = 'rgba(150, 98, 72, 0.16)';
+        aCtx.fillRect(rand() * size, rand() * size, 2, 2);
+      }
+
+      return {
+        map: makeTex(aC, true, 1.5, 1.5),
+        normalMap: makeTex(heightCanvasToNormalCanvas(hC, 2.3), false, 1.5, 1.5),
+      };
     }
 
     // =========================================================================
     // 3. SCENE, CAMERA, RENDERER & STUDIO LIGHTING RIG
     // =========================================================================
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.008, 16);
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.006, 16);
 
     const cameraPresets = {
-      photo:  { pos: new THREE.Vector3(0.0,   0.135, 0.40), target: new THREE.Vector3(0.0,   0.102, 0.0) },
-      bar:    { pos: new THREE.Vector3(0.03,  0.145, 0.21), target: new THREE.Vector3(0.015, 0.112, 0.0) },
-      splash: { pos: new THREE.Vector3(-0.08, 0.17,  0.26), target: new THREE.Vector3(-0.04, 0.135, 0.0) },
-      side:   { pos: new THREE.Vector3(0.36,  0.12,  0.12), target: new THREE.Vector3(0.0,   0.095, 0.0) },
+      photo: { pos: new THREE.Vector3(0.015, 0.105, 0.245), target: new THREE.Vector3(0.0, 0.056, 0.0) },
+      top:   { pos: new THREE.Vector3(0.02,  0.22,  0.10),  target: new THREE.Vector3(0.0, 0.070, 0.0) },
+      drip:  { pos: new THREE.Vector3(-0.04, 0.075, 0.145), target: new THREE.Vector3(-0.01, 0.052, 0.03) },
+      back:  { pos: new THREE.Vector3(-0.04, 0.105, -0.24), target: new THREE.Vector3(0.0, 0.056, 0.0) },
     };
     camera.position.copy(cameraPresets.photo.pos);
 
@@ -429,21 +469,21 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 1.06;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     viewportEl.appendChild(renderer.domElement);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.78;
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+    scene.environmentIntensity = 0.95;
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.copy(cameraPresets.photo.target);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.minDistance = 0.12;
-    controls.maxDistance = 1.4;
+    controls.minDistance = 0.09;
+    controls.maxDistance = 1.2;
     controls.maxPolarAngle = Math.PI * 0.495;
     controls.update();
 
@@ -460,63 +500,67 @@
       };
     }
 
-    const hemiLight = new THREE.HemisphereLight(0xfff9f0, 0x9c8873, 1.05);
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x5c3c2c, 1.0);
     scene.add(hemiLight);
 
-    // Soft left-front studio key light matching milk_2.jpg
-    const keyLight = new THREE.DirectionalLight(0xfff6e6, 2.25);
-    keyLight.position.set(-0.45, 0.85, 0.65);
+    // Crisp studio softbox key light (top-front-left) for liquid specular highlights
+    const keyLight = new THREE.DirectionalLight(0xfff9f2, 2.5);
+    keyLight.position.set(-0.35, 0.85, 0.65);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 2048;
     keyLight.shadow.mapSize.height = 2048;
-    keyLight.shadow.camera.near = 0.05;
-    keyLight.shadow.camera.far = 3.0;
-    keyLight.shadow.camera.left = -0.24;
-    keyLight.shadow.camera.right = 0.24;
-    keyLight.shadow.camera.top = 0.28;
+    keyLight.shadow.camera.near = 0.04;
+    keyLight.shadow.camera.far = 2.5;
+    keyLight.shadow.camera.left = -0.18;
+    keyLight.shadow.camera.right = 0.18;
+    keyLight.shadow.camera.top = 0.22;
     keyLight.shadow.camera.bottom = -0.10;
     keyLight.shadow.bias = -0.0004;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffeed4, 0.95);
-    rimLight.position.set(0.55, 0.55, -0.45);
+    // Secondary right-side highlight light for the right ganache cascade
+    const rimLight = new THREE.DirectionalLight(0xffefe0, 1.35);
+    rimLight.position.set(0.55, 0.65, 0.35);
     scene.add(rimLight);
 
     // =========================================================================
-    // 4. PROCEDURAL PBR MATERIALS & TONE PRESETS
+    // 4. PROCEDURAL PBR MATERIALS & ROAST PRESETS
     // =========================================================================
-    const photoBarTex  = createWhiteChocoBarTexture('#F6E5C5', 201);
-    const ivoryBarTex  = createWhiteChocoBarTexture('#FAF2E1', 202);
-    const blondeBarTex = createWhiteChocoBarTexture('#E8C38C', 203);
+    const photoFudgeTex   = createRusticFudgeTextureSet('#3C1F14', '#633827', 101);
+    const intenseFudgeTex = createRusticFudgeTextureSet('#26120B', '#442318', 202);
+    const milkFudgeTex    = createRusticFudgeTextureSet('#5B301E', '#824B34', 303);
 
-    const barMat = new THREE.MeshStandardMaterial({
-      name: 'White_Chocolate_Bar_Solid',
-      map: photoBarTex,
-      roughness: 0.28,
+    const fudgeMat = new THREE.MeshStandardMaterial({
+      name: 'Rustic_Dark_Fudge',
+      map: photoFudgeTex.map,
+      normalMap: photoFudgeTex.normalMap,
+      normalScale: new THREE.Vector2(0.95, 0.95),
+      roughness: 0.84,
       metalness: 0.02,
     });
 
-    const liquidMat = new THREE.MeshPhysicalMaterial({
-      name: 'Melted_White_Chocolate_Liquid',
-      color: new THREE.Color('#F7E3BA'),
-      roughness: 0.11,
-      metalness: 0.02,
-      clearcoat: 0.95,
-      clearcoatRoughness: 0.08,
-      side: THREE.DoubleSide,
+    const ganacheMat = new THREE.MeshPhysicalMaterial({
+      name: 'Mirror_Glossy_Ganache',
+      color: new THREE.Color('#321106'),
+      roughness: 0.06,
+      metalness: 0.04,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      reflectivity: 0.95,
+      envMapIntensity: 1.55,
     });
 
-    const tonePresets = {
-      photo:  { barTex: photoBarTex,  liquidHex: '#F7E3BA' },
-      ivory:  { barTex: ivoryBarTex,  liquidHex: '#FCF4E3' },
-      blonde: { barTex: blondeBarTex, liquidHex: '#E5BC80' },
+    const roastPresets = {
+      photo:   { fudgeTex: photoFudgeTex,   ganacheHex: '#321106' },
+      intense: { fudgeTex: intenseFudgeTex, ganacheHex: '#1D0903' },
+      milk:    { fudgeTex: milkFudgeTex,    ganacheHex: '#4E200E' },
     };
 
     // =========================================================================
-    // 5. ASSEMBLE WHITE CHOCOLATE BAR & MELTED SPLASH SCULPTURE (Y = 0.000)
+    // 5. ASSEMBLE 3-TIER FUDGE STACK & GLOSSY GANACHE CASCADE (Y = 0.000)
     // =========================================================================
     const exportGroup = new THREE.Group();
-    exportGroup.name = 'White_Chocolate_Splash';
+    exportGroup.name = 'Dark_Chocolate_Fudge_Stack';
     scene.add(exportGroup);
 
     function addPart(geom, mat, name, parent) {
@@ -528,23 +572,50 @@
       return m;
     }
 
-    function makeRoundedRectShape(w, h, r) {
-      const s = new THREE.Shape();
-      const hw = w / 2, hh = h / 2;
-      s.moveTo(-hw + r, -hh);
-      s.lineTo(hw - r, -hh);
-      s.quadraticCurveTo(hw, -hh, hw, -hh + r);
-      s.lineTo(hw, hh - r);
-      s.quadraticCurveTo(hw, hh, hw - r, hh);
-      s.lineTo(-hw + r, hh);
-      s.quadraticCurveTo(-hw, hh, -hw, hh - r);
-      s.lineTo(-hw, -hh + r);
-      s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
-      return s;
+    /**
+     * Builds a rustic, hand-cut trapezoidal chocolate fudge block
+     * (wider at bottom, slightly tapered toward top, with organic uneven edges).
+     */
+    function createRusticFudgeBlockGeometry(w, h, d, taper = 0.86, seed = 10) {
+      const geom = new THREE.BoxGeometry(w, h, d, 24, 14, 24);
+      const pos = geom.attributes.position;
+
+      for (let i = 0; i < pos.count; i++) {
+        let x = pos.getX(i);
+        let y = pos.getY(i);
+        let z = pos.getZ(i);
+
+        // Normalized height u in [0, 1] from bottom to top
+        const u = (y + h / 2) / h;
+
+        // Trapezoidal taper (wider base -> narrower top, matching milk_3.jpg)
+        const scale = 1.0 - (1.0 - taper) * Math.pow(u, 1.15);
+        x *= scale;
+        z *= scale;
+
+        // Subtle organic hand-cut surface roughness & edge irregularity
+        const n1 = Math.sin(x * 165 + seed) * Math.cos(y * 190 + seed * 0.7) * Math.sin(z * 160);
+        const n2 = Math.cos(x * 340 - seed) * Math.sin(z * 320 + seed);
+        const edgeBoost = 1.0 + 0.5 * (Math.abs(x) / (w * 0.5) + Math.abs(z) / (d * 0.5));
+        const disp = (n1 * 0.00095 + n2 * 0.00035) * edgeBoost;
+
+        x += disp;
+        z += disp;
+        // Keep bottom flat for clean stacking, slight organic waviness on top
+        if (u > 0.08) y += n1 * 0.0006 * u;
+
+        pos.setXYZ(i, x, y, z);
+      }
+
+      // Shift so bottom rests strictly at local y = 0
+      geom.computeBoundingBox();
+      geom.translate(0, -geom.boundingBox.min.y, 0);
+      geom.computeVertexNormals();
+      return geom;
     }
 
-    /** Builds a tapered liquid jet along a CatmullRomCurve3 with variable radius */
-    function createVariableRadiusTube(points, radii, tubularSegs = 40, radialSegs = 14) {
+    /** Variable-radius smooth liquid stream along a 3D spline */
+    function createLiquidStream(points, radii, tubularSegs = 44, radialSegs = 16) {
       const curve = new THREE.CatmullRomCurve3(points);
       const frames = curve.computeFrenetFrames(tubularSegs, false);
       const positions = [];
@@ -557,7 +628,6 @@
         const N = frames.normals[i];
         const B = frames.binormals[i];
 
-        // Interpolate radius from radii array
         const fIdx = u * (radii.length - 1);
         const i0 = Math.floor(fIdx);
         const i1 = Math.min(radii.length - 1, i0 + 1);
@@ -567,10 +637,11 @@
         for (let j = 0; j <= radialSegs; j++) {
           const v = (j / radialSegs) * Math.PI * 2;
           const sin = Math.sin(v), cos = Math.cos(v);
-          const vx = P.x + r * (cos * N.x + sin * B.x);
-          const vy = P.y + r * (cos * N.y + sin * B.y);
-          const vz = P.z + r * (cos * N.z + sin * B.z);
-          positions.push(vx, vy, vz);
+          positions.push(
+            P.x + r * (cos * N.x + sin * B.x),
+            P.y + r * (cos * N.y + sin * B.y),
+            P.z + r * (cos * N.z + sin * B.z)
+          );
           uvs.push(u, j / radialSegs);
         }
       }
@@ -594,266 +665,232 @@
       return geom;
     }
 
-    // -------------------------------------------------------------------------
-    // A. TILTED 2×4 MOLDED WHITE CHOCOLATE BAR
-    // -------------------------------------------------------------------------
-    const barGroup = new THREE.Group();
-    barGroup.name = 'White_Chocolate_Bar';
-    // Positioned plunging into the splash crown at ~23° tilt to the right
-    barGroup.position.set(0.014, 0.106, -0.004);
-    barGroup.rotation.set(0.08, -0.18, -0.41);
-    exportGroup.add(barGroup);
-
-    const BAR_W = 0.068;
-    const BAR_H = 0.132;
-    const BAR_D = 0.011;
-
-    // Thick molded bar backing slab
-    const slabShape = makeRoundedRectShape(BAR_W, BAR_H, 0.0025);
-    const slabGeom = new THREE.ExtrudeGeometry(slabShape, {
-      depth: BAR_D,
-      bevelEnabled: true,
-      bevelThickness: 0.0014,
-      bevelSize: 0.0014,
-      bevelSegments: 3,
-    });
-    slabGeom.center();
-    addPart(slabGeom, barMat, 'WhiteBar_BackingSlab', barGroup);
-
-    // 2 cols x 4 rows of thick beveled square pips on the front (+Z)
-    const pipBevel = 0.0028;
-    const pipShape = makeRoundedRectShape(0.0265 - pipBevel * 2, 0.0265 - pipBevel * 2, 0.0016);
-    const pipGeom = new THREE.ExtrudeGeometry(pipShape, {
-      depth: 0.0052,
-      bevelEnabled: true,
-      bevelThickness: pipBevel,
-      bevelSize: pipBevel,
-      bevelSegments: 4,
-    });
-    pipGeom.center();
-
-    const colXs = [-0.0165, 0.0165];
-    const rowYs = [-0.048, -0.016, 0.016, 0.048];
-    let pIdx = 1;
-    for (let r = 0; r < 4; r++) {
-      for (let c = 0; c < 2; c++) {
-        const pip = addPart(pipGeom, barMat, `WhiteBar_Pip_${pIdx++}`, barGroup);
-        pip.position.set(colXs[c], rowYs[r], BAR_D / 2 + 0.0036);
+    /** Thick, glossy organic floor puddle resting strictly at Y = 0.000 */
+    function createOrganicPuddleGeometry(radiusX, radiusZ, height, seed = 50) {
+      const pts = [
+        new THREE.Vector2(0.000, 0.000),
+        new THREE.Vector2(0.95,  0.000),
+        new THREE.Vector2(1.00,  0.25),
+        new THREE.Vector2(0.96,  0.65),
+        new THREE.Vector2(0.84,  0.92),
+        new THREE.Vector2(0.50,  1.00),
+        new THREE.Vector2(0.00,  1.00),
+      ];
+      const geom = new THREE.LatheGeometry(pts, 48);
+      const pos = geom.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        let x = pos.getX(i);
+        let y = pos.getY(i);
+        let z = pos.getZ(i);
+        const ang = Math.atan2(z, x);
+        const lobe = 1.0 + 0.14 * Math.sin(ang * 2.0 + seed) + 0.08 * Math.cos(ang * 3.0 - seed);
+        pos.setXYZ(i, x * radiusX * lobe, y * height, z * radiusZ * lobe);
       }
+      geom.computeVertexNormals();
+      return geom;
     }
 
     // -------------------------------------------------------------------------
-    // B. MELTED WHITE CHOCOLATE PUDDLE & SCULPTURAL SPLASH COLUMN (Y = 0.000)
+    // A. 3 STACKED HAND-CUT FUDGE BLOCKS (Grounded strictly at Y = 0.000)
     // -------------------------------------------------------------------------
-    const liquidGroup = new THREE.Group();
-    liquidGroup.name = 'Melted_Chocolate_Column_And_Puddle';
-    exportGroup.add(liquidGroup);
+    const blocksGroup = new THREE.Group();
+    blocksGroup.name = 'Fudge_Blocks_Stack';
+    exportGroup.add(blocksGroup);
 
-    // 1. Thick organic base puddle resting strictly at Y = 0.000
-    const puddlePts = [
-      new THREE.Vector2(0.000, 0.000),
-      new THREE.Vector2(0.088, 0.000),
-      new THREE.Vector2(0.094, 0.0025),
-      new THREE.Vector2(0.092, 0.0068),
-      new THREE.Vector2(0.082, 0.0095),
-      new THREE.Vector2(0.062, 0.0120),
-      new THREE.Vector2(0.046, 0.0190),
-      new THREE.Vector2(0.039, 0.0320),
-      new THREE.Vector2(0.038, 0.0560),
-      new THREE.Vector2(0.042, 0.0720),
-      new THREE.Vector2(0.046, 0.0840),
-    ];
-    const colGeom = new THREE.LatheGeometry(puddlePts, 64);
+    // Block 1 (Bottom): rests at Y = 0.000 -> 0.032m, rotated ~32° to show corner forward
+    const block1 = addPart(createRusticFudgeBlockGeometry(0.074, 0.032, 0.072, 0.87, 11), fudgeMat, 'Fudge_Block_Bottom', blocksGroup);
+    block1.position.set(0.001, 0.000, 0.000);
+    block1.rotation.y = 0.52;
 
-    // Sculpt wavy crown rim & organic puddle lobes directly on vertices
-    const cPos = colGeom.attributes.position;
-    for (let i = 0; i < cPos.count; i++) {
-      let x = cPos.getX(i);
-      let y = cPos.getY(i);
-      let z = cPos.getZ(i);
-      const ang = Math.atan2(z, x); // 0 = +X (right), PI/2 = +Z (front), PI = -X (left)
+    // Block 2 (Middle): rests at Y = 0.0315m -> 0.0635m, slight organic twist
+    const block2 = addPart(createRusticFudgeBlockGeometry(0.073, 0.032, 0.071, 0.86, 23), fudgeMat, 'Fudge_Block_Middle', blocksGroup);
+    block2.position.set(-0.001, 0.0312, 0.001);
+    block2.rotation.y = 0.44;
 
-      // Organic puddle lobe on the right-front (matching milk_2.jpg base)
-      if (y < 0.014 && y > 0.0001) {
-        const lobe = 1.0 + 0.14 * Math.exp(-Math.pow(ang - 0.35, 2) / 0.25)
-                         + 0.08 * Math.sin(ang * 3.0 + 0.6);
-        x *= lobe;
-        z *= lobe;
+    // Block 3 (Top): rests at Y = 0.0625m -> 0.0945m
+    const block3 = addPart(createRusticFudgeBlockGeometry(0.069, 0.031, 0.068, 0.85, 37), fudgeMat, 'Fudge_Block_Top', blocksGroup);
+    block3.position.set(0.002, 0.0622, -0.001);
+    block3.rotation.y = 0.56;
+
+    // -------------------------------------------------------------------------
+    // B. MIRROR-GLOSSY MELTED CHOCOLATE GANACHE & CASCADING DRIPS
+    // -------------------------------------------------------------------------
+    const ganacheGroup = new THREE.Group();
+    ganacheGroup.name = 'Glossy_Ganache_Cascade';
+    exportGroup.add(ganacheGroup);
+
+    // 1. Thick, glossy ganache blanket poured over the top of Block 3
+    const topCapGeom = new THREE.BoxGeometry(0.062, 0.011, 0.061, 24, 6, 24);
+    const tcPos = topCapGeom.attributes.position;
+    for (let i = 0; i < tcPos.count; i++) {
+      let x = tcPos.getX(i), y = tcPos.getY(i), z = tcPos.getZ(i);
+      const rNorm = Math.sqrt((x / 0.031) ** 2 + (z / 0.0305) ** 2);
+      // Smooth pillowy dome on top, hugging edges downward
+      if (y > 0) {
+        y += Math.max(0, 1 - rNorm * rNorm) * 0.0055;
+        // Subtle glossy ripple on top surface
+        y += Math.sin(x * 95) * Math.cos(z * 85) * 0.0008;
       }
-
-      // Wavy splash crown rim at the top of the column (dips low at front +Z, rises high on left -X & right +X)
-      if (y > 0.045) {
-        const t = (y - 0.045) / (0.084 - 0.045);
-        const frontDip = -0.022 * Math.exp(-Math.pow(ang - Math.PI / 2, 2) / 0.45);
-        const leftRise =  0.032 * Math.exp(-Math.pow(Math.abs(ang) - Math.PI, 2) / 0.35);
-        const rightRise = 0.014 * Math.exp(-Math.pow(ang - 0.1, 2) / 0.35);
-        const backDip =  -0.010 * Math.exp(-Math.pow(ang + Math.PI / 2, 2) / 0.5);
-        y += t * (frontDip + leftRise + rightRise + backDip);
-
-        // Slight outward flare at the rim peaks
-        const flare = 1.0 + t * t * (0.14 + 0.18 * Math.exp(-Math.pow(Math.abs(ang) - Math.PI, 2) / 0.4));
-        x *= flare;
-        z *= flare;
-      }
-      cPos.setXYZ(i, x, y, z);
+      // Round off the perimeter corners smoothly
+      const round = Math.min(1, 1.05 / Math.max(1, rNorm));
+      x *= round;
+      z *= round;
+      tcPos.setXYZ(i, x, y, z);
     }
-    colGeom.computeVertexNormals();
-    addPart(colGeom, liquidMat, 'Melted_Splash_Column', liquidGroup);
+    topCapGeom.computeVertexNormals();
+    const topCap = addPart(topCapGeom, ganacheMat, 'Ganache_Top_Blanket', ganacheGroup);
+    topCap.position.set(0.002, 0.0925, -0.001);
+    topCap.rotation.y = 0.56;
 
-    // Inner liquid fill core inside the column so the bar sits inside melted chocolate
-    const coreMesh = addPart(new THREE.CylinderGeometry(0.037, 0.038, 0.062, 32), liquidMat, 'Melted_Core_Fill', liquidGroup);
-    coreMesh.position.y = 0.032;
-
-    // Secondary small melted puddle drop on floor to the right-front (like milk_2.jpg)
-    const miniPuddle = addPart(new THREE.SphereGeometry(0.018, 20, 12), liquidMat, 'Floor_MiniPuddle_Right', liquidGroup);
-    miniPuddle.scale.set(1.4, 0.14, 0.85);
-    miniPuddle.position.set(0.115, 0.0022, 0.018);
-
-    // -------------------------------------------------------------------------
-    // C. DRAMATIC LIQUID SPLASH JETS, TENDRILS & SUSPENDED DROPLETS
-    // -------------------------------------------------------------------------
-    const splashGroup = new THREE.Group();
-    splashGroup.name = 'Dynamic_Splash_Jets_And_Droplets';
-    exportGroup.add(splashGroup);
-
-    // 1. Tall sweeping upper-left splash jet (signature element of milk_2.jpg)
-    const tallJetPts = [
-      new THREE.Vector3(-0.044, 0.088,  0.000),
-      new THREE.Vector3(-0.052, 0.125,  0.002),
-      new THREE.Vector3(-0.062, 0.162,  0.004),
-      new THREE.Vector3(-0.078, 0.194,  0.002),
-      new THREE.Vector3(-0.092, 0.214, -0.002),
+    // 2. Signature Front-Left Heavy Cascade (Top -> Middle -> Bottom -> Wide Left Floor Puddle)
+    const leftCascadePts = [
+      new THREE.Vector3(-0.014, 0.094, 0.022),
+      new THREE.Vector3(-0.022, 0.086, 0.030),
+      new THREE.Vector3(-0.021, 0.066, 0.033),
+      new THREE.Vector3(-0.025, 0.052, 0.038),
+      new THREE.Vector3(-0.027, 0.032, 0.041),
+      new THREE.Vector3(-0.030, 0.014, 0.044),
+      new THREE.Vector3(-0.034, 0.004, 0.048),
     ];
-    const tallJetRadii = [0.016, 0.0085, 0.0068, 0.0115, 0.0032];
-    addPart(createVariableRadiusTube(tallJetPts, tallJetRadii, 44, 16), liquidMat, 'Splash_TallLeft_Jet', splashGroup);
+    addPart(
+      createLiquidStream(leftCascadePts, [0.011, 0.010, 0.0075, 0.0095, 0.0068, 0.0095, 0.015], 44, 18),
+      ganacheMat,
+      'Ganache_FrontLeft_Cascade',
+      ganacheGroup
+    );
 
-    // Bulbous teardrop crown at top of tall left jet
-    const jetTip = addPart(new THREE.SphereGeometry(0.0095, 18, 14), liquidMat, 'Splash_TallLeft_Crest', splashGroup);
-    jetTip.scale.set(0.82, 1.45, 0.82);
-    jetTip.rotation.z = 0.58;
-    jetTip.position.set(-0.082, 0.198, 0.001);
+    // Secondary gloss pool bridging Block 3 -> Block 2 on the front-left ledge
+    const midLeftPool = addPart(new THREE.SphereGeometry(0.015, 20, 14), ganacheMat, 'Ganache_MidLeft_LedgePool', ganacheGroup);
+    midLeftPool.scale.set(1.25, 0.45, 1.05);
+    midLeftPool.position.set(-0.024, 0.062, 0.031);
 
-    // 2. Mid-left forked splash tendril A (upper branch)
-    const leftBranchAPts = [
-      new THREE.Vector3(-0.046, 0.086, 0.008),
-      new THREE.Vector3(-0.062, 0.114, 0.010),
-      new THREE.Vector3(-0.070, 0.140, 0.009),
-      new THREE.Vector3(-0.074, 0.156, 0.008),
+    // 3. Signature Center-Front Teardrop Drip hanging halfway down Block 2
+    const centerDripPts = [
+      new THREE.Vector3(-0.005, 0.064, 0.032),
+      new THREE.Vector3(-0.002, 0.056, 0.038),
+      new THREE.Vector3(-0.001, 0.046, 0.040),
     ];
-    addPart(createVariableRadiusTube(leftBranchAPts, [0.011, 0.0048, 0.0032, 0.0022], 24, 12), liquidMat, 'Splash_MidLeft_BranchA', splashGroup);
-    const tipA = addPart(new THREE.SphereGeometry(0.0052, 14, 12), liquidMat, 'Splash_MidLeft_TipA', splashGroup);
-    tipA.position.set(-0.075, 0.158, 0.008);
+    addPart(
+      createLiquidStream(centerDripPts, [0.0075, 0.0045, 0.0038], 20, 14),
+      ganacheMat,
+      'Ganache_CenterFront_Drip',
+      ganacheGroup
+    );
+    const centerDropTip = addPart(new THREE.SphereGeometry(0.0052, 16, 14), ganacheMat, 'Ganache_CenterFront_DropTip', ganacheGroup);
+    centerDropTip.scale.set(0.92, 1.25, 0.85);
+    centerDropTip.position.set(-0.001, 0.044, 0.040);
 
-    // 3. Mid-left forked splash tendril B (outer branch)
-    const leftBranchBPts = [
-      new THREE.Vector3(-0.054, 0.104, 0.010),
-      new THREE.Vector3(-0.074, 0.122, 0.012),
-      new THREE.Vector3(-0.092, 0.132, 0.011),
-    ];
-    addPart(createVariableRadiusTube(leftBranchBPts, [0.0065, 0.0028, 0.0018], 20, 10), liquidMat, 'Splash_MidLeft_BranchB', splashGroup);
-    const tipB = addPart(new THREE.SphereGeometry(0.0042, 14, 12), liquidMat, 'Splash_MidLeft_TipB', splashGroup);
-    tipB.position.set(-0.094, 0.133, 0.011);
+    // Subtle secondary glaze pooling on bottom block front ledge
+    const botFrontPool = addPart(new THREE.SphereGeometry(0.014, 20, 14), ganacheMat, 'Ganache_BottomFront_Ledge', ganacheGroup);
+    botFrontPool.scale.set(1.3, 0.35, 1.0);
+    botFrontPool.position.set(-0.010, 0.031, 0.036);
 
-    // 4. Right-side flicking splash tendril
-    const rightBranchPts = [
-      new THREE.Vector3(0.046, 0.078,  0.006),
-      new THREE.Vector3(0.064, 0.088,  0.008),
-      new THREE.Vector3(0.078, 0.080,  0.010),
-      new THREE.Vector3(0.092, 0.068,  0.010),
+    // 4. Signature Right-Side Thick Cascade (Top Right -> Down Side -> Right Floor Puddle)
+    const rightCascadePts = [
+      new THREE.Vector3(0.022, 0.094, 0.012),
+      new THREE.Vector3(0.033, 0.086, 0.018),
+      new THREE.Vector3(0.036, 0.066, 0.020),
+      new THREE.Vector3(0.038, 0.046, 0.024),
+      new THREE.Vector3(0.039, 0.025, 0.026),
+      new THREE.Vector3(0.041, 0.007, 0.030),
     ];
-    addPart(createVariableRadiusTube(rightBranchPts, [0.0095, 0.0045, 0.0026, 0.0014], 24, 10), liquidMat, 'Splash_Right_Tendril', splashGroup);
+    addPart(
+      createLiquidStream(rightCascadePts, [0.0105, 0.0095, 0.0072, 0.0085, 0.0078, 0.014], 40, 18),
+      ganacheMat,
+      'Ganache_Right_Cascade',
+      ganacheGroup
+    );
 
-    // 5. Suspended glossy melted white chocolate droplets (matching milk_2.jpg)
-    const dropSpecs = [
-      { x: -0.086, y: 0.222, z:  0.000, r: 0.0026 },
-      { x: -0.058, y: 0.204, z:  0.006, r: 0.0028 },
-      { x: -0.034, y: 0.184, z:  0.008, r: 0.0026 },
-      { x: -0.039, y: 0.177, z:  0.006, r: 0.0030 },
-      { x: -0.096, y: 0.184, z: -0.004, r: 0.0022 },
-      { x: -0.082, y: 0.141, z:  0.012, r: 0.0026 },
-      { x:  0.088, y: 0.106, z:  0.012, r: 0.0028 },
-      { x:  0.106, y: 0.132, z:  0.006, r: 0.0032 },
-      { x:  0.108, y: 0.125, z:  0.008, r: 0.0036 },
-      { x:  0.098, y: 0.062, z:  0.014, r: 0.0042 },
-      // Tiny floor droplets around the puddle
-      { x: -0.102, y: 0.002, z:  0.025, r: 0.0024 },
-      { x: -0.112, y: 0.002, z:  0.014, r: 0.0018 },
-      { x:  0.012, y: 0.002, z:  0.098, r: 0.0022 },
+    // 5. Back-side subtle drip (so 360° orbit & AR look complete from behind)
+    const backDripPts = [
+      new THREE.Vector3(0.006, 0.093, -0.026),
+      new THREE.Vector3(0.008, 0.072, -0.034),
+      new THREE.Vector3(0.010, 0.048, -0.036),
     ];
-    dropSpecs.forEach((d, idx) => {
-      const drop = addPart(new THREE.SphereGeometry(d.r, 14, 12), liquidMat, `Splash_Droplet_${idx + 1}`, splashGroup);
-      drop.position.set(d.x, d.y, d.z);
-    });
+    addPart(
+      createLiquidStream(backDripPts, [0.008, 0.005, 0.004], 20, 12),
+      ganacheMat,
+      'Ganache_Back_Drip',
+      ganacheGroup
+    );
+
+    // 6. Thick Glossy Floor Puddles resting strictly at Y = 0.000
+    // Wide Front-Left Puddle (prominent left base of milk_3.jpg)
+    const puddleLeft = addPart(createOrganicPuddleGeometry(0.046, 0.036, 0.0068, 1.2), ganacheMat, 'Ganache_FloorPuddle_Left', ganacheGroup);
+    puddleLeft.position.set(-0.024, 0.000, 0.036);
+
+    // Right-Side Puddle (right base of milk_3.jpg)
+    const puddleRight = addPart(createOrganicPuddleGeometry(0.028, 0.024, 0.0058, 2.7), ganacheMat, 'Ganache_FloorPuddle_Right', ganacheGroup);
+    puddleRight.position.set(0.038, 0.000, 0.028);
 
     // =========================================================================
-    // 6. PREVIEW-ONLY STUDIO TABLETOP (Strictly Outside exportGroup!)
+    // 6. PREVIEW-ONLY STUDIO SHADOW FLOOR (Strictly Outside exportGroup!)
     // =========================================================================
     const previewPadGroup = new THREE.Group();
-    previewPadGroup.name = 'PreviewOnly_Studio_Tabletop';
+    previewPadGroup.name = 'PreviewOnly_Studio_Floor';
     scene.add(previewPadGroup);
 
-    const padMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.18, 0.185, 0.012, 48),
-      new THREE.MeshStandardMaterial({ map: createTabletopTexture(), roughness: 0.78, metalness: 0.02 })
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.5, 1.5),
+      new THREE.ShadowMaterial({ opacity: 0.20 })
     );
-    padMesh.position.y = -0.0062;
-    padMesh.receiveShadow = true;
-    previewPadGroup.add(padMesh);
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.0003;
+    shadowFloor.receiveShadow = true;
+    previewPadGroup.add(shadowFloor);
 
     // =========================================================================
-    // 7. TONE, LIGHTING, SCALE & TELEMETRY CONTROLLERS
+    // 7. ROAST, LIGHTING, SCALE & TELEMETRY CONTROLLERS
     // =========================================================================
-    function applyTone(key) {
-      state.tone = key;
-      const t = tonePresets[key] || tonePresets.photo;
-      barMat.map = t.barTex;
-      barMat.needsUpdate = true;
-      liquidMat.color.set(t.liquidHex);
-      liquidMat.needsUpdate = true;
+    function applyRoast(key) {
+      state.roast = key;
+      const r = roastPresets[key] || roastPresets.photo;
+      fudgeMat.map = r.fudgeTex.map;
+      fudgeMat.normalMap = r.fudgeTex.normalMap;
+      fudgeMat.needsUpdate = true;
+      ganacheMat.color.set(r.ganacheHex);
+      ganacheMat.needsUpdate = true;
     }
 
     const lightingPresets = {
-      photo: {
-        bg: 0xcabfaf,
-        fogColor: 0xcabfaf,
-        keyColor: 0xfff6e6,
-        keyInt: 2.25,
-        keyPos: [-0.45, 0.85, 0.65],
-        rimColor: 0xffeed4,
-        rimInt: 0.95,
-        hemiSky: 0xfff9f0,
-        hemiGround: 0x9c8873,
-        hemiInt: 1.05,
-        envInt: 0.78,
-        exposure: 1.04,
-      },
-      boutique: {
-        bg: 0x1a1410,
-        fogColor: 0x1a1410,
-        keyColor: 0xfff2dc,
-        keyInt: 2.55,
-        keyPos: [-0.45, 0.85, 0.65],
-        rimColor: 0xffd599,
-        rimInt: 1.10,
-        hemiSky: 0xffe8cc,
-        hemiGround: 0x2b1d14,
-        hemiInt: 0.80,
-        envInt: 0.75,
+      white: {
+        bg: 0xffffff,
+        keyColor: 0xfff9f2,
+        keyInt: 2.5,
+        keyPos: [-0.35, 0.85, 0.65],
+        rimColor: 0xffefe0,
+        rimInt: 1.35,
+        hemiSky: 0xffffff,
+        hemiGround: 0x6b4b38,
+        hemiInt: 1.0,
+        envInt: 0.95,
         exposure: 1.06,
       },
-      catalog: {
-        bg: 0xf4f0ea,
-        fogColor: 0xf4f0ea,
-        keyColor: 0xffffff,
-        keyInt: 2.30,
-        keyPos: [-0.4, 0.9, 0.7],
-        rimColor: 0xfff5e4,
-        rimInt: 0.90,
-        hemiSky: 0xffffff,
-        hemiGround: 0xa69888,
-        hemiInt: 1.10,
-        envInt: 0.84,
-        exposure: 1.02,
+      boutique: {
+        bg: 0x16100c,
+        keyColor: 0xfff2dc,
+        keyInt: 2.8,
+        keyPos: [-0.35, 0.85, 0.65],
+        rimColor: 0xffd599,
+        rimInt: 1.45,
+        hemiSky: 0xffe8cc,
+        hemiGround: 0x2b180e,
+        hemiInt: 0.82,
+        envInt: 0.90,
+        exposure: 1.08,
+      },
+      warm: {
+        bg: 0xf4eee6,
+        keyColor: 0xffeacc,
+        keyInt: 2.6,
+        keyPos: [-0.4, 0.8, 0.6],
+        rimColor: 0xffd8a8,
+        rimInt: 1.25,
+        hemiSky: 0xfff5e6,
+        hemiGround: 0x73523c,
+        hemiInt: 1.05,
+        envInt: 0.92,
+        exposure: 1.05,
       },
     };
 
@@ -862,7 +899,6 @@
       const p = lightingPresets[key];
       const s = state.scale;
       scene.background = new THREE.Color(p.bg);
-      scene.fog = new THREE.Fog(p.fogColor, 1.2 * s, 3.6 * s);
       keyLight.color.setHex(p.keyColor);
       keyLight.intensity = p.keyInt;
       keyLight.position.set(p.keyPos[0] * s, p.keyPos[1] * s, p.keyPos[2] * s);
@@ -878,9 +914,8 @@
     function applyScale(val) {
       state.scale = val;
       exportGroup.scale.setScalar(val);
-      previewPadGroup.scale.setScalar(val);
-      controls.minDistance = 0.12 * val;
-      controls.maxDistance = 1.4 * val;
+      controls.minDistance = 0.09 * val;
+      controls.maxDistance = 1.2 * val;
       applyLighting(state.lighting);
       transitionCamera('photo');
     }
@@ -930,7 +965,7 @@
     function exportStaticGLB() {
       setExportBusy(true);
       exportGlbBtnText.textContent = 'Baking Static .GLB...';
-      exportFileLabel.textContent = 'white-chocolate-splash.glb';
+      exportFileLabel.textContent = 'dark-fudge-ganache-stack.glb';
       exportStatusDisplay.textContent = 'Exporting GLB...';
 
       exportGroup.updateMatrixWorld(true);
@@ -945,8 +980,8 @@
                 const blob = new Blob([result], { type: 'model/gltf-binary' });
                 const sizeText = formatBytes(blob.size);
                 exportStatusDisplay.textContent = `GLB (${sizeText})`;
-                triggerDownload(blob, 'white-chocolate-splash.glb');
-                showToast(`Downloaded static white-chocolate-splash.glb (${sizeText})!`);
+                triggerDownload(blob, 'dark-fudge-ganache-stack.glb');
+                showToast(`Downloaded static dark-fudge-ganache-stack.glb (${sizeText})!`);
               } else {
                 exportStatusDisplay.textContent = 'GLB Error';
                 showToast('GLB export failed.');
@@ -979,7 +1014,7 @@
     async function exportStaticUSDZ() {
       setExportBusy(true);
       exportUsdzBtnText.textContent = 'Baking Static .USDZ...';
-      exportFileLabel.textContent = 'white-chocolate-splash.usdz';
+      exportFileLabel.textContent = 'dark-fudge-ganache-stack.usdz';
       exportStatusDisplay.textContent = 'Exporting USDZ...';
 
       exportGroup.updateMatrixWorld(true);
@@ -996,8 +1031,8 @@
         const blob = new Blob([buf], { type: 'model/vnd.usdz+zip' });
         const sizeText = formatBytes(blob.size);
         exportStatusDisplay.textContent = `USDZ (${sizeText})`;
-        triggerDownload(blob, 'white-chocolate-splash.usdz');
-        showToast(`Downloaded white-chocolate-splash.usdz (${sizeText}) — Ready for iOS Quick Look!`);
+        triggerDownload(blob, 'dark-fudge-ganache-stack.usdz');
+        showToast(`Downloaded dark-fudge-ganache-stack.usdz (${sizeText}) — Ready for iOS Quick Look!`);
       } catch (err) {
         console.error('USDZExporter error:', err);
         exportStatusDisplay.textContent = 'USDZ Error';
@@ -1026,11 +1061,11 @@
       syncPanel();
     });
 
-    document.querySelectorAll('.tone-btn').forEach((btn) => {
+    document.querySelectorAll('.roast-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tone-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.roast-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        applyTone(btn.dataset.tone);
+        applyRoast(btn.dataset.roast);
       });
     });
 
@@ -1077,9 +1112,9 @@
       render();
     }
 
-    bindToggle('splashToggle', state.showSplash, (v) => {
-      state.showSplash = v;
-      splashGroup.visible = v;
+    bindToggle('dripToggle', state.showDrip, (v) => {
+      state.showDrip = v;
+      ganacheGroup.visible = v;
       updateTelemetry();
     });
 
@@ -1102,7 +1137,7 @@
     // =========================================================================
     // 10. INITIALIZE & RENDER LOOP (STATIC MODEL)
     // =========================================================================
-    applyTone(state.tone);
+    applyRoast(state.roast);
     applyLighting(state.lighting);
     updateTelemetry();
 
