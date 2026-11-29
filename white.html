@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plain Milk Chocolate Bowl — Static 3D Studio &amp; .GLB / .USDZ Exporter</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js r169.0 ES Module Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f0ea;
+      color: #f6efe6;
+      user-select: none;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .glass-panel {
+      background: rgba(20, 14, 10, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .seg-btn {
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, #B8860B, #D4AF37);
+      color: #140e09;
+      font-weight: 700;
+      box-shadow: 0 2px 12px rgba(212, 175, 55, 0.35);
+    }
+
+    .seg-btn:not(.active):hover {
+      background: rgba(255, 240, 210, 0.08);
+      color: #ffffff;
+    }
+
+    .cam-pill {
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .cam-pill.active {
+      background: linear-gradient(135deg, #B8860B, #E5C158);
+      color: #140e09;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+    }
+
+    .cam-pill:not(.active):hover {
+      background: rgba(255, 240, 210, 0.10);
+      color: #ffffff;
+    }
+
+    .panel-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .panel-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.28);
+      border-radius: 999px;
+    }
+
+    .toggle-track {
+      transition: background-color 0.2s ease;
+    }
+    .toggle-thumb {
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Screen Three.js Viewport -->
+  <div id="viewport" aria-label="Interactive 3D Plain Milk Chocolate Bowl"></div>
+
+  <!-- Top-Left Title & Static GLB Telemetry Badge -->
+  <header class="fixed top-4 left-4 z-20 pointer-events-none flex items-center gap-3 max-w-[calc(100vw-2rem)]">
+    <div class="glass-panel rounded-2xl px-4 py-2.5 pointer-events-auto flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#9A4E36] to-[#522416] flex items-center justify-center shadow-lg border border-[#D4AF37]/40 shrink-0">
+        <span style="font-family: 'Cinzel', Georgia, serif;" class="text-[#E8C96D] text-xs font-bold leading-none">MC</span>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-amber-50 leading-tight truncate">
+            Plain Milk Chocolate Bowl
+          </h1>
+          <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30 shrink-0">
+            Static .GLB
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-amber-100/70 leading-tight mt-0.5">
+          <span id="dimsDisplay" class="font-medium text-[#E5C158]">16.8cm Bowl &bull; Hand-Cut Cubes</span>
+          <span class="opacity-40">&bull;</span>
+          <span id="triCountDisplay">Tris: —</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Collapsible Right Control Sidebar -->
+  <aside class="fixed top-4 right-4 z-20 w-[calc(100vw-2rem)] max-w-[322px] sm:w-[308px]">
+    <div class="glass-panel rounded-2xl overflow-hidden">
+      <!-- Collapse Trigger Header -->
+      <button
+        id="togglePanelBtn"
+        type="button"
+        class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-white/5 transition-colors"
+        aria-expanded="true"
+      >
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+          </svg>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-100">Chocolatier Studio</span>
+        </div>
+        <svg id="chevronIcon" class="w-4 h-4 text-amber-200/70 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </button>
+
+      <!-- Scrollable Controls Body -->
+      <div id="panelBody" class="px-4 pb-4 pt-2 space-y-3.5 max-h-[calc(100vh-9.5rem)] overflow-y-auto panel-scroll border-t border-amber-200/15">
+
+        <!-- 1. Chocolate Roast Preset -->
+        <div>
+          <label class="block text-[11px] font-medium uppercase tracking-wider text-amber-200/75 mb-1.5">
+            Milk Chocolate Tone
+          </label>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/35 border border-amber-200/10">
+            <button type="button" data-blend="photo" class="blend-btn seg-btn active rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Photo<br/>Match
+            </button>
+            <button type="button" data-blend="rich" class="blend-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Deep<br/>Cocoa
+            </button>
+            <button type="button" data-blend="creamy" class="blend-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Light<br/>Caramel
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Glass Bowl Finish -->
+        <div>
+          <label class="block text-[11px] font-medium uppercase tracking-wider text-amber-200/75 mb-1.5">
+            Glass Bowl Finish
+          </label>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/35 border border-amber-200/10">
+            <button type="button" data-glass="smoky" class="glass-btn seg-btn active rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Smoky<br/>Grey
+            </button>
+            <button type="button" data-glass="clear" class="glass-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Crystal<br/>Clear
+            </button>
+            <button type="button" data-glass="amber" class="glass-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Warm<br/>Amber
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Visibility Toggles -->
+        <div class="space-y-2.5 pt-0.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-medium text-amber-50 block">Smoky Glass Bowl</span>
+              <span class="text-[10px] text-amber-100/50">Flared thick-base glass bowl</span>
+            </div>
+            <button
+              id="bowlToggle"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              class="toggle-track relative inline-flex h-6 w-11 items-center rounded-full bg-[#C99A44] p-0.5 focus:outline-none"
+            >
+              <span class="toggle-thumb inline-block h-5 w-5 transform rounded-full bg-white shadow translate-x-5"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-medium text-amber-50 block">Wooden Pedestal</span>
+              <span class="text-[10px] text-amber-100/50">Preview at Y=0 (not exported)</span>
+            </div>
+            <button
+              id="padToggle"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              class="toggle-track relative inline-flex h-6 w-11 items-center rounded-full bg-[#C99A44] p-0.5 focus:outline-none"
+            >
+              <span class="toggle-thumb inline-block h-5 w-5 transform rounded-full bg-white shadow translate-x-5"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Lighting Mood -->
+        <div>
+          <label class="block text-[11px] font-medium uppercase tracking-wider text-amber-200/75 mb-1.5">
+            Lighting Mood
+          </label>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/35 border border-amber-200/10">
+            <button type="button" data-light="catalog" class="light-btn seg-btn active rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Catalog<br/>Bright
+            </button>
+            <button type="button" data-light="boutique" class="light-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Boutique<br/>Dark
+            </button>
+            <button type="button" data-light="warm" class="light-btn seg-btn rounded-lg py-1.5 px-1 text-[10px] font-medium text-amber-100/75 leading-tight">
+              Golden<br/>Warm
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. AR Export Scale -->
+        <div>
+          <label class="block text-[11px] font-medium uppercase tracking-wider text-amber-200/75 mb-1.5">
+            AR Export Scale
+          </label>
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/35 border border-amber-200/10">
+            <button type="button" data-scale="1.0" class="scale-btn seg-btn active rounded-lg py-1.5 px-2 text-[11px] font-medium text-amber-100/75">
+              1.0&times; Real (16.8cm)
+            </button>
+            <button type="button" data-scale="1.5" class="scale-btn seg-btn rounded-lg py-1.5 px-2 text-[11px] font-medium text-amber-100/75">
+              1.5&times; Showcase
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. Dual Format Export Buttons (.GLB & .USDZ) -->
+        <div class="pt-2.5 border-t border-amber-200/15 space-y-2">
+          <button
+            id="exportGlbBtn"
+            type="button"
+            class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#A67C00] via-[#D4AF37] to-[#E5C158] hover:brightness-110 active:scale-[0.98] text-[#160f08] text-xs font-bold tracking-wide shadow-lg shadow-amber-950/50 transition-all flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span id="exportGlbBtnText">Download Static .GLB</span>
+          </button>
+
+          <button
+            id="exportUsdzBtn"
+            type="button"
+            class="w-full py-2 px-3 rounded-xl bg-white/8 hover:bg-white/15 active:scale-[0.98] border border-[#D4AF37]/30 text-amber-50 text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-2"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span id="exportUsdzBtnText">Download Static .USDZ</span>
+          </button>
+
+          <div class="rounded-xl bg-black/35 border border-amber-200/10 px-3 py-1.5 flex items-center justify-between text-[11px] text-amber-100/60">
+            <span id="exportFileLabel">plain-milk-chocolate-bowl.glb</span>
+            <span id="exportStatusDisplay" class="text-amber-100 font-medium">Ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom-Center Floating Camera Preset Pill Bar -->
+  <nav
+    aria-label="Camera Presets"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-1.5rem)]"
+  >
+    <div class="glass-panel rounded-2xl sm:rounded-full p-1.5 flex items-center gap-1 overflow-x-auto">
+      <button type="button" data-cam="photo" class="cam-pill active rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
+        Photo Angle
+      </button>
+      <button type="button" data-cam="top" class="cam-pill rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
+        Top Mound
+      </button>
+      <button type="button" data-cam="closeup" class="cam-pill rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
+        Cubes Close-Up
+      </button>
+      <button type="button" data-cam="side" class="cam-pill rounded-xl sm:rounded-full px-3 py-1.5 text-[11px] font-medium text-amber-100 whitespace-nowrap">
+        Glass Profile
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-xl px-4 py-2.5 text-xs font-medium text-amber-50 opacity-0 pointer-events-none transition-all duration-300 translate-y-2 text-center max-w-[90vw]"
+  ></div>
+
+  <!-- Main Three.js Application Module -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+    import { USDZExporter } from 'three/addons/exporters/USDZExporter.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. STATE & DOM REFERENCES (STATIC MODEL — NO ROTATION)
+    // =========================================================================
+    const state = {
+      blend: 'photo',        // 'photo' | 'rich' | 'creamy'
+      glass: 'smoky',        // 'smoky' | 'clear' | 'amber'
+      lighting: 'catalog',   // 'catalog' | 'boutique' | 'warm'
+      showBowl: true,
+      showPad: true,
+      scale: 1.0,            // 1.0 | 1.5
+      panelOpen: window.innerWidth >= 640,
+    };
+
+    const viewportEl = document.getElementById('viewport');
+    const triCountDisplay = document.getElementById('triCountDisplay');
+    const exportGlbBtn = document.getElementById('exportGlbBtn');
+    const exportGlbBtnText = document.getElementById('exportGlbBtnText');
+    const exportUsdzBtn = document.getElementById('exportUsdzBtn');
+    const exportUsdzBtnText = document.getElementById('exportUsdzBtnText');
+    const exportFileLabel = document.getElementById('exportFileLabel');
+    const exportStatusDisplay = document.getElementById('exportStatusDisplay');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0', 'translate-y-2');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-2');
+      }, 3600);
+    }
+
+    // =========================================================================
+    // 2. DETERMINISTIC PRNG & PROCEDURAL PBR TEXTURES
+    // =========================================================================
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function heightCanvasToNormalCanvas(heightCanvas, strength = 1.35) {
+      const w = heightCanvas.width;
+      const h = heightCanvas.height;
+      const src = heightCanvas.getContext('2d').getImageData(0, 0, w, h).data;
+      const out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      const dstCtx = out.getContext('2d');
+      const dstImg = dstCtx.createImageData(w, h);
+      const dst = dstImg.data;
+      const sample = (x, y) => src[((((y % h) + h) % h) * w + (((x % w) + w) % w)) * 4] / 255.0;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const tl = sample(x - 1, y - 1), t = sample(x, y - 1), tr = sample(x + 1, y - 1);
+          const l  = sample(x - 1, y),                           r  = sample(x + 1, y);
+          const bl = sample(x - 1, y + 1), b = sample(x, y + 1), br = sample(x + 1, y + 1);
+          const dx = (tr + 2 * r + br) - (tl + 2 * l + bl);
+          const dy = (bl + 2 * b + br) - (tl + 2 * t + tr);
+          let nx = -dx * strength, ny = -dy * strength, nz = 1.0;
+          const inv = 1.0 / Math.sqrt(nx * nx + ny * ny + nz * nz);
+          const idx = (y * w + x) * 4;
+          dst[idx]     = Math.round((nx * inv * 0.5 + 0.5) * 255);
+          dst[idx + 1] = Math.round((ny * inv * 0.5 + 0.5) * 255);
+          dst[idx + 2] = Math.round((nz * inv * 0.5 + 0.5) * 255);
+          dst[idx + 3] = 255;
+        }
+      }
+      dstCtx.putImageData(dstImg, 0, 0);
+      return out;
+    }
+
+    function makeTex(canvas, isColor = true) {
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      tex.anisotropy = 8;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    /**
+     * Photo-matched homemade milk chocolate cube texture:
+     * Warm reddish-milk-chocolate base + realistic chalky edge bloom & knife-cut scuffing.
+     */
+    function createPhotoMatchedChocoTextureSet(baseHex, bloomAlpha = 0.24, seed = 101) {
+      const size = 512;
+      const rand = mulberry32(seed);
+      const aC = document.createElement('canvas'); aC.width = size; aC.height = size;
+      const aCtx = aC.getContext('2d');
+      const hC = document.createElement('canvas'); hC.width = size; hC.height = size;
+      const hCtx = hC.getContext('2d');
+
+      aCtx.fillStyle = baseHex;
+      aCtx.fillRect(0, 0, size, size);
+      hCtx.fillStyle = '#808080';
+      hCtx.fillRect(0, 0, size, size);
+
+      // Subtle mottled chocolate tonal variation
+      for (let i = 0; i < 700; i++) {
+        const x = rand() * size, y = rand() * size;
+        const r = 8 + rand() * 24;
+        aCtx.fillStyle = rand() > 0.5 ? 'rgba(255, 218, 196, 0.04)' : 'rgba(42, 12, 5, 0.045)';
+        aCtx.beginPath();
+        aCtx.arc(x, y, r, 0, Math.PI * 2);
+        aCtx.fill();
+
+        const v = 114 + Math.floor(rand() * 28);
+        hCtx.fillStyle = `rgba(${v},${v},${v},0.35)`;
+        hCtx.beginPath();
+        hCtx.arc(x, y, r * 0.4, 0, Math.PI * 2);
+        hCtx.fill();
+      }
+
+      // Pronounced powdery cocoa-butter edge bloom & corner scuffing (key detail in milk.jpg)
+      const borderGrad = 54;
+      for (let i = 0; i < 780; i++) {
+        const side = Math.floor(rand() * 4);
+        const dist = Math.pow(rand(), 2.2) * borderGrad;
+        let x, y;
+        if (side === 0) { x = rand() * size; y = dist; }
+        else if (side === 1) { x = rand() * size; y = size - dist; }
+        else if (side === 2) { x = dist; y = rand() * size; }
+        else { x = size - dist; y = rand() * size; }
+
+        const rad = 1.5 + rand() * 7.5;
+        const alpha = (0.05 + rand() * bloomAlpha) * (1 - dist / borderGrad);
+        aCtx.fillStyle = `rgba(242, 224, 212, ${alpha.toFixed(3)})`;
+        aCtx.beginPath();
+        aCtx.arc(x, y, rad, 0, Math.PI * 2);
+        aCtx.fill();
+
+        hCtx.fillStyle = `rgba(175, 175, 175, ${(alpha * 0.8).toFixed(3)})`;
+        hCtx.beginPath();
+        hCtx.arc(x, y, rad * 0.7, 0, Math.PI * 2);
+        hCtx.fill();
+      }
+
+      // Soft light-colored edge highlight frame along sharp cut edges
+      aCtx.strokeStyle = 'rgba(235, 206, 188, 0.22)';
+      aCtx.lineWidth = 6;
+      aCtx.strokeRect(3, 3, size - 6, size - 6);
+
+      return {
+        map: makeTex(aC, true),
+        normalMap: makeTex(heightCanvasToNormalCanvas(hC, 1.15), false),
+      };
+    }
+
+    /** Preview-only warm wood pedestal texture (matching bottom of milk.jpg) */
+    function createWoodPedestalTexture() {
+      const size = 512;
+      const rand = mulberry32(909);
+      const c = document.createElement('canvas'); c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#A6754B';
+      ctx.fillRect(0, 0, size, size);
+
+      for (let y = 0; y < size; y += 3) {
+        const shade = Math.floor(rand() * 22) - 11;
+        ctx.fillStyle = `rgb(${166 + shade}, ${117 + Math.floor(shade * 0.75)}, ${75 + Math.floor(shade * 0.5)})`;
+        ctx.fillRect(0, y, size, 3);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    // =========================================================================
+    // 3. SCENE, CAMERA, RENDERER & STUDIO LIGHTING RIG
+    // =========================================================================
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.008, 16);
+
+    const cameraPresets = {
+      photo:   { pos: new THREE.Vector3(0.0,  0.095, 0.27), target: new THREE.Vector3(0.0, 0.062, 0.0) },
+      top:     { pos: new THREE.Vector3(0.0,  0.28,  0.06), target: new THREE.Vector3(0.0, 0.065, 0.0) },
+      closeup: { pos: new THREE.Vector3(0.04, 0.12,  0.15), target: new THREE.Vector3(0.0, 0.085, 0.02) },
+      side:    { pos: new THREE.Vector3(0.25, 0.08,  0.05), target: new THREE.Vector3(0.0, 0.058, 0.0) },
+    };
+    camera.position.copy(cameraPresets.photo.pos);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    viewportEl.appendChild(renderer.domElement);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.85;
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(cameraPresets.photo.target);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 0.10;
+    controls.maxDistance = 1.2;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    let camAnim = null;
+    function transitionCamera(key) {
+      const p = cameraPresets[key] || cameraPresets.photo;
+      const s = state.scale;
+      camAnim = {
+        startPos: camera.position.clone(),
+        endPos: p.pos.clone().multiplyScalar(s),
+        startTarget: controls.target.clone(),
+        endTarget: p.target.clone().multiplyScalar(s),
+        t: 0,
+      };
+    }
+
+    const hemiLight = new THREE.HemisphereLight(0xfff9f2, 0x5c3e2c, 1.05);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff8f0, 2.35);
+    keyLight.position.set(0.38, 0.85, 0.68);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    keyLight.shadow.camera.near = 0.05;
+    keyLight.shadow.camera.far = 3.0;
+    keyLight.shadow.camera.left = -0.22;
+    keyLight.shadow.camera.right = 0.22;
+    keyLight.shadow.camera.top = 0.22;
+    keyLight.shadow.camera.bottom = -0.22;
+    keyLight.shadow.bias = -0.0004;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffe8cc, 0.95);
+    rimLight.position.set(-0.55, 0.55, -0.40);
+    scene.add(rimLight);
+
+    // =========================================================================
+    // 4. PROCEDURAL PBR MATERIALS & PRESETS
+    // =========================================================================
+    const photoChocoTex  = createPhotoMatchedChocoTextureSet('#9A4E36', 0.26, 101);
+    const richChocoTex   = createPhotoMatchedChocoTextureSet('#682F1E', 0.18, 202);
+    const creamyChocoTex = createPhotoMatchedChocoTextureSet('#B36744', 0.22, 303);
+
+    const chocoMat = new THREE.MeshStandardMaterial({
+      name: 'Homemade_Milk_Chocolate_Cube',
+      map: photoChocoTex.map,
+      normalMap: photoChocoTex.normalMap,
+      normalScale: new THREE.Vector2(0.38, 0.38),
+      roughness: 0.44,
+      metalness: 0.02,
+    });
+
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      name: 'Smoky_Glass_Bowl',
+      color: new THREE.Color('#6F6B6A'),
+      roughness: 0.06,
+      metalness: 0.04,
+      transmission: 0.76,
+      ior: 1.52,
+      thickness: 0.015,
+      transparent: true,
+      opacity: 0.54,
+      envMapIntensity: 1.35,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+
+    const blendPresets = {
+      photo:  { tex: photoChocoTex,  roughness: 0.44 },
+      rich:   { tex: richChocoTex,   roughness: 0.38 },
+      creamy: { tex: creamyChocoTex, roughness: 0.48 },
+    };
+
+    const glassPresets = {
+      smoky: { color: '#6F6B6A', opacity: 0.54, transmission: 0.76, roughness: 0.06 },
+      clear: { color: '#F0F4F8', opacity: 0.34, transmission: 0.90, roughness: 0.04 },
+      amber: { color: '#9E6E3B', opacity: 0.50, transmission: 0.76, roughness: 0.07 },
+    };
+
+    // =========================================================================
+    // 5. ASSEMBLE PHOTO-MATCHED SMOKY GLASS BOWL & CHUNKY MILK CHOCO CUBES
+    // =========================================================================
+    const exportGroup = new THREE.Group();
+    exportGroup.name = 'Plain_Milk_Chocolate_Bowl';
+    scene.add(exportGroup);
+
+    /** Builds a sharp, knife-cut homemade chocolate block with subtle chamfered edges */
+    function createHandCutBlockGeometry(w, h, d, seed) {
+      const bevel = 0.0011;
+      const hw = (w - bevel * 2) / 2;
+      const hd = (d - bevel * 2) / 2;
+      const r = 0.0008;
+
+      const s = new THREE.Shape();
+      s.moveTo(-hw + r, -hd);
+      s.lineTo(hw - r, -hd);
+      s.quadraticCurveTo(hw, -hd, hw, -hd + r);
+      s.lineTo(hw, hd - r);
+      s.quadraticCurveTo(hw, hd, hw - r, hd);
+      s.lineTo(-hw + r, hd);
+      s.quadraticCurveTo(-hw, hd, -hw, hd - r);
+      s.lineTo(-hw, -hd + r);
+      s.quadraticCurveTo(-hw, -hd, -hw + r, -hd);
+
+      const geom = new THREE.ExtrudeGeometry(s, {
+        depth: h - bevel * 2,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 2,
+      });
+      geom.center();
+
+      // Box-style UV projection so powdery edge bloom wraps cleanly around every face's border
+      const pos = geom.attributes.position;
+      const norm = geom.attributes.normal;
+      const uv = geom.attributes.uv;
+      for (let i = 0; i < pos.count; i++) {
+        const ax = Math.abs(norm.getX(i));
+        const ay = Math.abs(norm.getY(i));
+        const az = Math.abs(norm.getZ(i));
+        const px = pos.getX(i), py = pos.getY(i), pz = pos.getZ(i);
+        if (ay >= ax && ay >= az) {
+          uv.setXY(i, px / w + 0.5, pz / d + 0.5);
+        } else if (ax >= ay && ax >= az) {
+          uv.setXY(i, pz / d + 0.5, py / h + 0.5);
+        } else {
+          uv.setXY(i, px / w + 0.5, py / h + 0.5);
+        }
+      }
+      geom.computeVertexNormals();
+      return geom;
+    }
+
+    // -------------------------------------------------------------------------
+    // A. PHOTO-MATCHED HAND-CUT MILK CHOCOLATE CUBES (Exact Silhouette)
+    // -------------------------------------------------------------------------
+    const cubesGroup = new THREE.Group();
+    cubesGroup.name = 'Milk_Chocolate_Cubes';
+    exportGroup.add(cubesGroup);
+
+    // Carefully composed to match milk.jpg from the front hero angle AND look full in 360°
+    const cubeSpecs = [
+      // --- 1. INSIDE LOWER GLASS BOWL (Visible through smoky glass) ---
+      { x:  0.002, y: 0.025, z:  0.032, w: 0.036, h: 0.028, d: 0.034, rx:  0.12, ry:  0.18, rz:  0.22 }, // Bottom-center cube
+      { x: -0.042, y: 0.042, z:  0.026, w: 0.035, h: 0.030, d: 0.035, rx:  0.24, ry:  0.42, rz: -0.45 }, // Lower-left pressed on glass
+      { x:  0.038, y: 0.044, z:  0.022, w: 0.036, h: 0.030, d: 0.034, rx:  0.18, ry: -0.38, rz:  0.52 }, // Lower-right pressed on glass
+      { x: -0.018, y: 0.028, z: -0.026, w: 0.035, h: 0.028, d: 0.035, rx: -0.20, ry:  0.55, rz:  0.18 }, // Bottom-back-left
+      { x:  0.024, y: 0.030, z: -0.028, w: 0.035, h: 0.028, d: 0.035, rx:  0.22, ry: -0.45, rz: -0.25 }, // Bottom-back-right
+
+      // --- 2. FRONT RIM HERO LAYER (Exact match to front of milk.jpg) ---
+      { x: -0.004, y: 0.062, z:  0.046, w: 0.034, h: 0.032, d: 0.032, rx: -0.28, ry:  0.12, rz:  0.16 }, // Center-front hero square cube
+      { x:  0.034, y: 0.066, z:  0.038, w: 0.034, h: 0.028, d: 0.032, rx:  0.34, ry: -0.46, rz:  0.42 }, // Front-right leaning cube
+      { x: -0.056, y: 0.076, z:  0.018, w: 0.036, h: 0.026, d: 0.032, rx:  0.45, ry:  0.55, rz: -0.58 }, // Front-left dusted rim cube
+      { x:  0.062, y: 0.078, z:  0.008, w: 0.034, h: 0.026, d: 0.032, rx: -0.32, ry: -0.62, rz:  0.55 }, // Far-right rim cube
+
+      // --- 3. UPPER MOUND & CROWN PEAKS (Matching top silhouette of milk.jpg) ---
+      { x: -0.016, y: 0.088, z:  0.022, w: 0.033, h: 0.031, d: 0.030, rx: -0.14, ry:  0.06, rz: -0.05 }, // Center-upper flat-faced square
+      { x:  0.022, y: 0.095, z:  0.014, w: 0.036, h: 0.032, d: 0.032, rx: -0.42, ry: -0.36, rz:  0.38 }, // Prominent upper-right broad tilted square
+      { x: -0.024, y: 0.106, z: -0.004, w: 0.035, h: 0.032, d: 0.032, rx:  0.22, ry:  0.34, rz: -0.36 }, // Tall top-left peak cube
+      { x:  0.026, y: 0.104, z: -0.018, w: 0.035, h: 0.030, d: 0.032, rx: -0.36, ry: -0.28, rz: -0.32 }, // Top-right back peak cube
+      { x: -0.052, y: 0.092, z: -0.012, w: 0.034, h: 0.028, d: 0.032, rx:  0.38, ry:  0.48, rz: -0.42 }, // Upper-left back cube
+
+      // --- 4. BACK FILL CUBES (So 360° orbit & AR look completely solid) ---
+      { x: -0.044, y: 0.056, z: -0.034, w: 0.035, h: 0.030, d: 0.034, rx: -0.32, ry:  0.40, rz:  0.34 },
+      { x:  0.002, y: 0.062, z: -0.044, w: 0.036, h: 0.030, d: 0.034, rx:  0.28, ry: -0.15, rz: -0.22 },
+      { x:  0.046, y: 0.058, z: -0.032, w: 0.035, h: 0.030, d: 0.034, rx: -0.26, ry: -0.52, rz: -0.38 },
+      { x: -0.006, y: 0.088, z: -0.034, w: 0.034, h: 0.030, d: 0.032, rx:  0.42, ry:  0.24, rz:  0.28 },
+      { x:  0.046, y: 0.086, z: -0.018, w: 0.034, h: 0.028, d: 0.032, rx:  0.35, ry: -0.44, rz:  0.42 },
+    ];
+
+    cubeSpecs.forEach((spec, i) => {
+      const geom = createHandCutBlockGeometry(spec.w, spec.h, spec.d, 600 + i * 19);
+      const mesh = new THREE.Mesh(geom, chocoMat);
+      mesh.name = `Milk_Choco_Cube_${i + 1}`;
+      mesh.position.set(spec.x, spec.y, spec.z);
+      mesh.rotation.set(spec.rx, spec.ry, spec.rz);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      cubesGroup.add(mesh);
+    });
+
+    // -------------------------------------------------------------------------
+    // B. WIDE FLARED SMOKY GLASS BOWL (Bottom strictly at Y = 0.000)
+    // -------------------------------------------------------------------------
+    const bowlProfile = [
+      new THREE.Vector2(0.000, 0.000), // Center flat bottom (Y = 0.000)
+      new THREE.Vector2(0.038, 0.000), // Flat foot
+      new THREE.Vector2(0.047, 0.006), // Smooth lower curve
+      new THREE.Vector2(0.060, 0.022), // Lower flared wall
+      new THREE.Vector2(0.074, 0.048), // Mid flared wall
+      new THREE.Vector2(0.084, 0.074), // Upper wide flare
+      new THREE.Vector2(0.085, 0.079), // Outer rim lip
+      new THREE.Vector2(0.082, 0.080), // Top rounded rim
+      new THREE.Vector2(0.080, 0.077), // Inner rim
+      new THREE.Vector2(0.070, 0.048), // Inner mid wall
+      new THREE.Vector2(0.054, 0.022), // Inner lower curve
+      new THREE.Vector2(0.034, 0.012), // Thick glass base interior
+      new THREE.Vector2(0.000, 0.011), // Center interior bottom
+    ];
+    const bowlGeom = new THREE.LatheGeometry(bowlProfile, 64);
+    bowlGeom.computeVertexNormals();
+
+    const glassBowlMesh = new THREE.Mesh(bowlGeom, glassMat);
+    glassBowlMesh.name = 'Smoky_Glass_Bowl';
+    glassBowlMesh.renderOrder = 2;
+    glassBowlMesh.castShadow = false;
+    glassBowlMesh.receiveShadow = true;
+    exportGroup.add(glassBowlMesh);
+
+    // =========================================================================
+    // 6. PREVIEW-ONLY WOODEN PEDESTAL (Strictly Outside exportGroup!)
+    // =========================================================================
+    const previewPadGroup = new THREE.Group();
+    previewPadGroup.name = 'PreviewOnly_Wood_Pedestal';
+    scene.add(previewPadGroup);
+
+    const woodMat = new THREE.MeshStandardMaterial({
+      map: createWoodPedestalTexture(),
+      roughness: 0.60,
+      metalness: 0.04,
+    });
+    const padMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.106, 0.018, 48), woodMat);
+    padMesh.position.y = -0.0092;
+    padMesh.receiveShadow = true;
+    previewPadGroup.add(padMesh);
+
+    // =========================================================================
+    // 7. MATERIAL, LIGHTING, SCALE & TELEMETRY CONTROLLERS
+    // =========================================================================
+    function applyBlend(key) {
+      state.blend = key;
+      const b = blendPresets[key] || blendPresets.photo;
+      chocoMat.map = b.tex.map;
+      chocoMat.normalMap = b.tex.normalMap;
+      chocoMat.roughness = b.roughness;
+      chocoMat.needsUpdate = true;
+    }
+
+    function applyGlass(key) {
+      state.glass = key;
+      const g = glassPresets[key] || glassPresets.smoky;
+      glassMat.color.set(g.color);
+      glassMat.opacity = g.opacity;
+      glassMat.transmission = g.transmission;
+      glassMat.roughness = g.roughness;
+      glassMat.needsUpdate = true;
+    }
+
+    const lightingPresets = {
+      catalog: {
+        bg: 0xf6f3ee,
+        fogColor: 0xf6f3ee,
+        keyColor: 0xfff8f0,
+        keyInt: 2.35,
+        keyPos: [0.38, 0.85, 0.68],
+        rimColor: 0xffe8cc,
+        rimInt: 0.95,
+        hemiSky: 0xffffff,
+        hemiGround: 0x7d6857,
+        hemiInt: 1.08,
+        envInt: 0.88,
+        exposure: 1.05,
+      },
+      boutique: {
+        bg: 0x16100c,
+        fogColor: 0x16100c,
+        keyColor: 0xfff0d8,
+        keyInt: 2.6,
+        keyPos: [0.45, 0.85, 0.55],
+        rimColor: 0xffd28a,
+        rimInt: 1.15,
+        hemiSky: 0xffe8cc,
+        hemiGround: 0x2b180e,
+        hemiInt: 0.85,
+        envInt: 0.82,
+        exposure: 1.08,
+      },
+      warm: {
+        bg: 0x2b1e16,
+        fogColor: 0x2b1e16,
+        keyColor: 0xffd6a0,
+        keyInt: 2.75,
+        keyPos: [0.6, 0.7, 0.5],
+        rimColor: 0xffb86b,
+        rimInt: 0.95,
+        hemiSky: 0xffdfba,
+        hemiGround: 0x3b2416,
+        hemiInt: 0.90,
+        envInt: 0.78,
+        exposure: 1.06,
+      },
+    };
+
+    function applyLighting(key) {
+      state.lighting = key;
+      const p = lightingPresets[key];
+      const s = state.scale;
+      scene.background = new THREE.Color(p.bg);
+      scene.fog = new THREE.Fog(p.fogColor, 1.0 * s, 3.2 * s);
+      keyLight.color.setHex(p.keyColor);
+      keyLight.intensity = p.keyInt;
+      keyLight.position.set(p.keyPos[0] * s, p.keyPos[1] * s, p.keyPos[2] * s);
+      rimLight.color.setHex(p.rimColor);
+      rimLight.intensity = p.rimInt;
+      hemiLight.color.setHex(p.hemiSky);
+      hemiLight.groundColor.setHex(p.hemiGround);
+      hemiLight.intensity = p.hemiInt;
+      scene.environmentIntensity = p.envInt;
+      renderer.toneMappingExposure = p.exposure;
+    }
+
+    function applyScale(val) {
+      state.scale = val;
+      exportGroup.scale.setScalar(val);
+      previewPadGroup.scale.setScalar(val);
+      controls.minDistance = 0.10 * val;
+      controls.maxDistance = 1.2 * val;
+      applyLighting(state.lighting);
+      transitionCamera('photo');
+    }
+
+    function updateTelemetry() {
+      let tris = 0;
+      exportGroup.traverse((obj) => {
+        if (obj.isMesh && obj.visible) {
+          let curr = obj.parent;
+          while (curr) {
+            if (!curr.visible) return;
+            curr = curr.parent;
+          }
+          const g = obj.geometry;
+          if (g.index) tris += g.index.count / 3;
+          else if (g.attributes.position) tris += g.attributes.position.count / 3;
+        }
+      });
+      triCountDisplay.textContent = `Tris: ${Math.round(tris).toLocaleString()}`;
+    }
+
+    // =========================================================================
+    // 8. DUAL FORMAT EXPORTERS (STATIC .GLB & STATIC .USDZ — NO ANIMATION)
+    // =========================================================================
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function setExportBusy(busy) {
+      exportGlbBtn.disabled = busy;
+      exportUsdzBtn.disabled = busy;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportStaticGLB() {
+      setExportBusy(true);
+      exportGlbBtnText.textContent = 'Baking Static .GLB...';
+      exportFileLabel.textContent = 'plain-milk-chocolate-bowl.glb';
+      exportStatusDisplay.textContent = 'Exporting GLB...';
+
+      exportGroup.updateMatrixWorld(true);
+      const exporter = new GLTFExporter();
+
+      requestAnimationFrame(() => {
+        try {
+          exporter.parse(
+            exportGroup,
+            (result) => {
+              if (result instanceof ArrayBuffer) {
+                const blob = new Blob([result], { type: 'model/gltf-binary' });
+                const sizeText = formatBytes(blob.size);
+                exportStatusDisplay.textContent = `GLB (${sizeText})`;
+                triggerDownload(blob, 'plain-milk-chocolate-bowl.glb');
+                showToast(`Downloaded static plain-milk-chocolate-bowl.glb (${sizeText})!`);
+              } else {
+                exportStatusDisplay.textContent = 'GLB Error';
+                showToast('GLB export failed.');
+              }
+              setExportBusy(false);
+              exportGlbBtnText.textContent = 'Download Static .GLB';
+            },
+            (err) => {
+              console.error('GLTFExporter error:', err);
+              exportStatusDisplay.textContent = 'GLB Error';
+              setExportBusy(false);
+              exportGlbBtnText.textContent = 'Download Static .GLB';
+              showToast('Could not export .GLB model.');
+            },
+            {
+              binary: true,
+              onlyVisible: true,
+              truncateDrawRange: true,
+            }
+          );
+        } catch (err) {
+          console.error(err);
+          setExportBusy(false);
+          exportGlbBtnText.textContent = 'Download Static .GLB';
+          showToast('Export error occurred.');
+        }
+      });
+    }
+
+    async function exportStaticUSDZ() {
+      setExportBusy(true);
+      exportUsdzBtnText.textContent = 'Baking Static .USDZ...';
+      exportFileLabel.textContent = 'plain-milk-chocolate-bowl.usdz';
+      exportStatusDisplay.textContent = 'Exporting USDZ...';
+
+      exportGroup.updateMatrixWorld(true);
+      const clone = exportGroup.clone(true);
+      const toRemove = [];
+      clone.traverse((o) => { if (!o.visible) toRemove.push(o); });
+      toRemove.forEach((o) => { if (o.parent) o.parent.remove(o); });
+
+      await new Promise((r) => requestAnimationFrame(r));
+
+      try {
+        const exporter = new USDZExporter();
+        const buf = exporter.parseAsync ? await exporter.parseAsync(clone) : await exporter.parse(clone);
+        const blob = new Blob([buf], { type: 'model/vnd.usdz+zip' });
+        const sizeText = formatBytes(blob.size);
+        exportStatusDisplay.textContent = `USDZ (${sizeText})`;
+        triggerDownload(blob, 'plain-milk-chocolate-bowl.usdz');
+        showToast(`Downloaded plain-milk-chocolate-bowl.usdz (${sizeText}) — Ready for iOS Quick Look!`);
+      } catch (err) {
+        console.error('USDZExporter error:', err);
+        exportStatusDisplay.textContent = 'USDZ Error';
+        showToast('Could not export .USDZ model.');
+      } finally {
+        setExportBusy(false);
+        exportUsdzBtnText.textContent = 'Download Static .USDZ';
+      }
+    }
+
+    // =========================================================================
+    // 9. UI EVENT BINDINGS
+    // =========================================================================
+    const togglePanelBtn = document.getElementById('togglePanelBtn');
+    const panelBody = document.getElementById('panelBody');
+    const chevronIcon = document.getElementById('chevronIcon');
+
+    function syncPanel() {
+      panelBody.classList.toggle('hidden', !state.panelOpen);
+      chevronIcon.style.transform = state.panelOpen ? 'rotate(0deg)' : 'rotate(-90deg)';
+      togglePanelBtn.setAttribute('aria-expanded', String(state.panelOpen));
+    }
+    syncPanel();
+    togglePanelBtn.addEventListener('click', () => {
+      state.panelOpen = !state.panelOpen;
+      syncPanel();
+    });
+
+    document.querySelectorAll('.blend-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.blend-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyBlend(btn.dataset.blend);
+      });
+    });
+
+    document.querySelectorAll('.glass-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.glass-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyGlass(btn.dataset.glass);
+      });
+    });
+
+    document.querySelectorAll('.light-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.light-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyLighting(btn.dataset.light);
+      });
+    });
+
+    document.querySelectorAll('.scale-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scale-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyScale(parseFloat(btn.dataset.scale));
+      });
+    });
+
+    document.querySelectorAll('.cam-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        transitionCamera(btn.dataset.cam);
+      });
+    });
+
+    function bindToggle(btnId, initialVal, onChange) {
+      const btn = document.getElementById(btnId);
+      const thumb = btn.querySelector('.toggle-thumb');
+      let val = initialVal;
+      const render = () => {
+        btn.setAttribute('aria-checked', String(val));
+        btn.classList.toggle('bg-[#C99A44]', val);
+        btn.classList.toggle('bg-slate-700/80', !val);
+        thumb.classList.toggle('translate-x-5', val);
+        thumb.classList.toggle('translate-x-0', !val);
+      };
+      btn.addEventListener('click', () => {
+        val = !val;
+        render();
+        onChange(val);
+      });
+      render();
+    }
+
+    bindToggle('bowlToggle', state.showBowl, (v) => {
+      state.showBowl = v;
+      glassBowlMesh.visible = v;
+      updateTelemetry();
+    });
+
+    bindToggle('padToggle', state.showPad, (v) => {
+      state.showPad = v;
+      previewPadGroup.visible = v;
+    });
+
+    exportGlbBtn.addEventListener('click', exportStaticGLB);
+    exportUsdzBtn.addEventListener('click', exportStaticUSDZ);
+
+    controls.addEventListener('start', () => { camAnim = null; });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // 10. INITIALIZE & RENDER LOOP (STATIC MODEL)
+    // =========================================================================
+    applyBlend(state.blend);
+    applyGlass(state.glass);
+    applyLighting(state.lighting);
+    updateTelemetry();
+
+    const clock = new THREE.Clock();
+    let loopStarted = false;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (camAnim) {
+        camAnim.t = Math.min(1, camAnim.t + dt * 2.6);
+        const ease = 1 - Math.pow(1 - camAnim.t, 3);
+        camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+        if (camAnim.t >= 1) camAnim = null;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    function startLoop() {
+      if (loopStarted) return;
+      loopStarted = true;
+      animate();
+    }
+
+    window.addEventListener('load', startLoop);
+    if (document.readyState === 'complete') startLoop();
+  </script>
+</body>
+</html>
